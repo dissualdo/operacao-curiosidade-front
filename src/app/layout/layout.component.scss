@@ -1,0 +1,63 @@
+.h-screen { height: 100vh; }
+.active { background: rgba(0,0,0,0.08); }
+.mat-sidenav { width: 240px; }
+
+
+c{ height: 100vh; }
+
+.app-sidenav {
+  width: 280px;
+  border-right: 1px solid rgba(0,0,0,.06);
+  padding: 16px 0;
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 8px;
+  margin-bottom: 8px;
+}
+
+.brand-logo {
+  width: 56px; height: 56px; border-radius: 8px;
+  display: grid; place-items: center;
+  font-weight: 700; letter-spacing: .5px;
+  background: #005cbb; color: #fff;
+}
+
+.brand-title {
+  font-weight: 600; color: #111; line-height: 1.1;
+}
+
+mat-nav-list a.mat-list-item {
+  height: 44px;
+  border-radius: 8px;
+  margin: 4px 12px;
+}
+mat-nav-list a.mat-list-item .mat-icon { margin-right: 12px; }
+
+
+.app-toolbar {
+  height: 72px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  background: #fff;
+}
+
+.toolbar-spacer { flex: 1 1 auto; }
+
+.user-chip {
+  display: inline-flex; align-items: center; gap: 12px; color: #444;
+}
+.user-chip .avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #e0e0e0;
+}
+.user-chip .divider { opacity: .4; }
+.app-content { padding: 24px; }
+span.text-menu {
+    position: absolute;
+    margin: 3px 0 0 8px;
+}

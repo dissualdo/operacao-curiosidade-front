@@ -1,0 +1,116 @@
+<div class="p-4 max-w-4xl mx-auto">
+  <h1 class="text-xl font-semibold mb-4">
+    {{ title() }}
+  </h1>
+
+  <mat-horizontal-stepper [linear]="true" #stepper>
+    <!-- 1) Facts & Data -->
+    <mat-step [stepControl]="factsForm">
+      <form [formGroup]="factsForm">
+        <ng-template matStepLabel>Fatos e dados</ng-template>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Name *</mat-label>
+            <input matInput formControlName="name" required />
+            <mat-error *ngIf="factsForm.controls.name.hasError('required')">
+              Nome é obrigatório
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>E-mail *</mat-label>
+            <input matInput formControlName="email" type="email" required />
+            <mat-error *ngIf="factsForm.controls.email.hasError('required')">
+              E-mail é obrigatório
+            </mat-error>
+            <mat-error *ngIf="factsForm.controls.email.hasError('email')">
+              E-mail inválido
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Idade</mat-label>
+            <input matInput formControlName="age" type="number" min="0" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Endereço</mat-label>
+            <input matInput formControlName="address" />
+          </mat-form-field>
+
+          <div class="col-span-full">
+            <mat-checkbox formControlName="isActive">Ativo</mat-checkbox>
+          </div>
+        </div>
+
+        <div class="mt-4 flex gap-2">
+          <button mat-button (click)="backUsers()">Voltar</button> 
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="save()"
+            [disabled]="factsForm.invalid || isSaving()"
+          >
+            {{ isEdit() ? 'Atualizar' : 'Novo' }}
+          </button>
+          <button mat-raised-button matButton="filled"  (click)="stepper.next()" [disabled]="factsForm.invalid">
+            Próximo
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- 2) Other Info -->
+    <mat-step [stepControl]="otherInfoForm">
+      <form [formGroup]="otherInfoForm">
+        <ng-template matStepLabel>Outras informações</ng-template>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Outras informações</mat-label>
+          <textarea matInput rows="5" formControlName="otherInfo"></textarea>
+        </mat-form-field>
+        <div class="mt-4 flex gap-2">
+          <button mat-button (click)="stepper.previous()">Voltar</button>
+          <button mat-raised-button color="primary" (click)="stepper.next()">Próximo</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- 3) Interests -->
+    <mat-step [stepControl]="interestsForm">
+      <form [formGroup]="interestsForm">
+        <ng-template matStepLabel>Interesses</ng-template>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Interesses</mat-label>
+          <textarea matInput rows="5" formControlName="interests"></textarea>
+        </mat-form-field>
+        <div class="mt-4 flex gap-2">
+          <button mat-button (click)="stepper.previous()">Voltar</button>
+          <button mat-raised-button color="primary" (click)="stepper.next()">Próximo</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- 4) Feelings -->
+    <mat-step [stepControl]="feelingsForm">
+      <form [formGroup]="feelingsForm">
+        <ng-template matStepLabel>Sentimentos</ng-template>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Sentimentos</mat-label>
+          <textarea matInput rows="5" formControlName="feelings"></textarea>
+        </mat-form-field>
+        <div class="mt-4 flex gap-2">
+          <button mat-button (click)="stepper.previous()">Voltar</button>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="save()"
+            [disabled]="factsForm.invalid || isSaving()"
+          >
+            {{ isEdit() ? 'Atualizar' : 'Novo' }}
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-horizontal-stepper>
+</div>

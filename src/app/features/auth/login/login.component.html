@@ -1,0 +1,56 @@
+<div class="min-h-screen grid place-items-center p-4">
+  <form class="w-full max-w-sm space-y-4"
+        [formGroup]="form"
+        (ngSubmit)="submit()"
+        (keydown)="onKeydownEnter($event)"
+        novalidate>
+
+    <h1 class="text-xl font-semibold text-center">Operação Curiosidade</h1>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>E-mail</mat-label>
+      <input matInput formControlName="login" type="email" autocomplete="username" required />
+      <mat-error *ngIf="form.controls.login.hasError('required')">
+        Email é obrigatório
+      </mat-error>
+      <mat-error *ngIf="form.controls.login.hasError('email')">
+        E-mail inválido
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Senha</mat-label>
+      <input matInput
+             [type]="hidePassword() ? 'password' : 'text'"
+             formControlName="password"
+             autocomplete="current-password"
+             required />
+      <button type="button"
+              mat-icon-button
+              matSuffix
+              (click)="hidePassword.set(!hidePassword())"
+              [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'">
+        <mat-icon>{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+      </button>
+      <mat-error *ngIf="form.controls.password.hasError('required')">
+        O campo senha é obrigatório
+      </mat-error>
+    </mat-form-field>
+
+    <div class="flex items-center justify-between">
+      <mat-checkbox formControlName="remember">Lembre de mim</mat-checkbox>
+      <span class="text-sm text-gray-500" *ngIf="isLoading()">Fazendo login…</span>
+    </div>
+
+    <button mat-raised-button
+            color="primary"
+            class="w-full"
+            [disabled]="form.invalid || isLoading()">
+      {{ isLoading() ? 'Fazendo login…' : 'Login' }}
+    </button>
+
+    <div *ngIf="errorMsg()" class="text-red-600 text-sm text-center">
+      {{ errorMsg() }}
+    </div>
+  </form>
+</div>

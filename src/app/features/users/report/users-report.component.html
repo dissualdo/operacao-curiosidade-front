@@ -1,0 +1,82 @@
+<div class="p-4 space-y-4">
+    <!-- filtros -->
+    <div class="actions-filters grid md:grid-cols-4 gap-3">
+        <mat-form-field appearance="outline">
+            <mat-label>Nome</mat-label>
+            <input matInput placeholder="Buscar por nome" [formControl]="form.controls.userName" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>E-mail</mat-label>
+            <input matInput placeholder="Buscar por e-mail" [formControl]="form.controls.email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select [formControl]="form.controls.status">
+                <mat-option value="all">Todos</mat-option>
+                <mat-option value="active">Ativo</mat-option>
+                <mat-option value="inactive">Inativo</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+    <div class="actions">
+        <!-- Buscar = ação primária -->
+        <button type="button" mat-flat-button color="primary" (click)="fetch()" [disabled]="isLoading()"
+            matTooltip="Buscar usuários">
+            <mat-icon>search</mat-icon>
+            <span class="btn-label">Buscar</span>
+            <mat-progress-spinner *ngIf="isLoading()" [diameter]="16" mode="indeterminate" class="btn-spinner">
+            </mat-progress-spinner>
+        </button>
+
+        <!-- Limpar = secundária neutra -->
+        <button type="button" mat-stroked-button (click)="clear()" [disabled]="isLoading()" matTooltip="Limpar filtros">
+            <mat-icon>refresh</mat-icon>
+            <span class="btn-label">Limpar</span>
+        </button>
+
+        <span class="spacer"></span>
+
+        <button mat-stroked-button (click)="print()">
+            <mat-icon>print</mat-icon>
+            Imprimir
+        </button>
+
+    </div>
+
+
+
+    <!-- tabela -->
+    <table mat-table [dataSource]="users()" class="w-full">
+        <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Nome</th>
+            <td mat-cell *matCellDef="let u">{{ u.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>E-mail</th>
+            <td mat-cell *matCellDef="let u">{{ u.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="isActive">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let u">{{ u.isActive ? 'Ativo' : 'Inativo' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="cols"></tr>
+        <tr mat-row *matRowDef="let row; columns: cols"></tr>
+    </table>
+
+    <div *ngIf="isLoading()" class="flex items-center gap-2 text-sm text-gray-500">
+        <svg class="h-5 w-5" viewBox="0 0 50 50" role="img" aria-label="Carregando">
+            <circle cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"
+                stroke-dasharray="31.4 188.4">
+                <animateTransform attributeName="transform" type="rotate" values="0 25 25;360 25 25" dur="0.9s"
+                    repeatCount="indefinite" />
+            </circle>
+        </svg>
+
+    </div>
+
+</div>
